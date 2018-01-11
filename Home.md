@@ -6,3 +6,4 @@ Welcome to the VibHub-Client wiki!
 
 # Configuring your device
 
+* [Settings File](Settings&20File)
