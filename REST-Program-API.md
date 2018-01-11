@@ -17,6 +17,7 @@ Don't forget to URL encode.
 
 ## vib
 The "vib" task expects a JSON object with the following params:
+
 | Param | Required | Type | Explanation |
 |---|---|---|---|
 | stages | Yes | Array | An array of stage objects to be tweened beetween. See below for stage objects |
