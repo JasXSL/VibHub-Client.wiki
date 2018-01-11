@@ -37,3 +37,7 @@ The stage is an object containing tweening information for that stage of the pro
 
 ## Examples
 
+Run a program on device id "JasTestBullet". The program resets the vibration level to 0, then goes up to 50% and down again 3 times, then resets back to 0.
+
+`GET http://vibhub.dangly.parts/?id=JasTestBullet&type=vib&data={"stages":[{"i":0,"d":0},{"i":50,"d":500,"r":5,"y":1},{"i":0,"d":0}]}`
+
