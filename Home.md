@@ -14,7 +14,7 @@ Feel free to list your app here!
 ## Libraries
 | Language | Name |
 |---|---|
-| Placeholder | Placeholder |
+| LSL/XOBJ | [A VibHub header file is available in XOBJ by default.](https://github.com/JasXSL/SL-XOBJ/blob/master/xobj_core/classes/jas%20VibHub.lsl) |
 
 # Configuring your device
 
