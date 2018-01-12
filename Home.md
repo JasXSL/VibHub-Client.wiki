@@ -11,7 +11,7 @@ Feel free to list your app here!
 * [REST Program API](REST-Program-API)
 * [Websocket API](Websocket-API)
 
-## Libraries
+### Libraries
 | Language | Name |
 |---|---|
 | LSL/XOBJ | [A VibHub header file is available in XOBJ by default.](https://github.com/JasXSL/SL-XOBJ/blob/master/xobj_core/classes/jas%20VibHub.lsl) |
