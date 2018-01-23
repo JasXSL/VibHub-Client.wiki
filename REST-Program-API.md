@@ -19,7 +19,7 @@ Don't forget to URL encode.
 The "vib" task expects a JSON object or an array of objects with the following params:
 
 | Param | Default | Required | Type | Explanation |
-|---|---|---|---|
+|---|---|---|---|---|
 | stages | N/A | Yes | Array | An array of stage objects to be tweened beetween. See below for stage objects |
 | repeats | 0 | No | integer | Nr times the animation should repeat. 0 plays it once, 1 plays it twice etc |
 | port | -1 | No | integer | Port on the device to run this on. -1 runs on all ports |
