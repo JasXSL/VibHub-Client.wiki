@@ -16,13 +16,13 @@ Don't forget to URL encode.
 # Type Data
 
 ## vib
-The "vib" task expects a JSON object with the following params:
+The "vib" task expects a JSON object or an array of objects with the following params:
 
-| Param | Required | Type | Explanation |
+| Param | Default | Required | Type | Explanation |
 |---|---|---|---|
-| stages | Yes | Array | An array of stage objects to be tweened beetween. See below for stage objects |
-| repeats | No | integer | Nr times the animation should repeat. 0 plays it once, 1 plays it twice etc |
-
+| stages | N/A | Yes | Array | An array of stage objects to be tweened beetween. See below for stage objects |
+| repeats | 0 | No | integer | Nr times the animation should repeat. 0 plays it once, 1 plays it twice etc |
+| port | -1 | No | integer | Port on the device to run this on. -1 runs on all ports |
 
 ### Stages
 The stage is an object containing tweening information for that stage of the program. It has the following properties:
@@ -34,7 +34,7 @@ The stage is an object containing tweening information for that stage of the pro
 | e | "Linear.None" | string | A string denoting the tween.js easing type. See [this example](http://sole.github.io/tween.js/examples/03_graphs.html) for the supported types. |
 | r | 0 | integer | Repeats. 0 = play this stage once, 1 = play this stage twice and so forth |
 | y | false | boolean/truthy/falsy value | Go back and forth. Requires repeats to work. Repeats of 1 goes back and forth once, repeats of 3 goes back and forth twice etc. An even number such as 2 will go forth, back, forth, and then start at forth on the next stage. |
-| p | -1 | integer | Port on the device you want to control. -1 will affect all |
+
 
 ## Examples
 
