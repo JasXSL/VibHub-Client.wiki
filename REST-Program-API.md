@@ -29,8 +29,8 @@ The stage is an object containing tweening information for that stage of the pro
 
 | Param | Default | Type | Explanation |
 |---|---|---|---|
-| i | 0 | integer | A value between 0 and 100 signifying the intensity percentage of the toy. Higher value = faster vibrations |
-| d | 0 | integer | Time in milliseconds to reach intensity. 0 = instant |
+| i | 0 | integer | A value between 0 and 255. Higher value = faster vibrations |
+| d | 0 | integer | Time in milliseconds to reach specified intensity. 0 = instant |
 | e | "Linear.None" | string | A string denoting the tween.js easing type. See [this example](http://sole.github.io/tween.js/examples/03_graphs.html) for the supported types. |
 | r | 0 | integer | Repeats. 0 = play this stage once, 1 = play this stage twice and so forth |
 | y | false | boolean/truthy/falsy value | Go back and forth. Requires repeats to work. Repeats of 1 goes back and forth once, repeats of 3 goes back and forth twice etc. An even number such as 2 will go forth, back, forth, and then start at forth on the next stage. |
