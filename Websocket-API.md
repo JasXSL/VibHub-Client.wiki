@@ -22,11 +22,13 @@ socket.emit('hookup', 'JasTestBullet', (response) => {
     let devices = response;
     if( !devices.length )
         return;
-    let buffer = new ArrayBuffer(3);
-    let view = new Int8Array(buffer);
+    let buffer = new ArrayBuffer(5);
+    let view = new Uint8Array(buffer);
     view[0] = 0;
-    view[1] = 0;
-    view[2] = 50;
+    view[1] = 255;
+    view[2] = 200;
+    view[3] = 10;
+    view[4] = 0; 
     socket.emit('p', buffer);
 });
 </pre>
@@ -49,21 +51,26 @@ The response contains an array of connected devices. So if you hook up device A 
 The second part makes sure that at least one device is connected. In our case, devices will be ['JasTestBullet']. Keep in mind here that JasTestBullet resides on index 0 of the array. This index is what we use to send the task that sets the power of the device:
 
 <pre>
-let buffer = new ArrayBuffer(3);
+let buffer = new ArrayBuffer(5);
 let view = new Int8Array(buffer);
 </pre>
 
-To conserve data, the task sent to set the intensity of the device is an array buffer of 3 8-bit bytes. This is set up as above.
+To conserve data, the task sent to set the intensity of the device is an 8-bit uint arraybuffer where the first value is the index of the device you want to affect, and the rest of the ints are intensity values between 0 and 255, each representing a port. Higher intensity value will make vibrations stronger.
 
 <pre>
 view[0] = 0;
-view[1] = 0;
-view[2] = 50;
+view[1] = 255;
+view[2] = 200;
+view[3] = 10;
+view[4] = 0;
 </pre>
 
 * The first value is the index of the device to send to (note how JasTestBullet was on index 0 of the devices array).
-* The second value is the task to send, 0 means "set intensity", so to set intensity you can leave it at 0.
-* The third value is the intensity between 0 and 100
+* The second value sets the intensity of the vibrator on port 0 to max
+* The third value sets the intensity of the vibrator on port 1 to 200/255
+* The fourth value sets the intensity of the vibrator on port 2 to barely on
+* The fifth value turns off the 4th vibrator.
+
 
 `socket.emit('p', buffer);`
 
