@@ -22,7 +22,7 @@ The "vib" task expects a JSON object or an array of objects with the following p
 |---|---|---|---|---|
 | stages | N/A | Yes | Array | An array of stage objects to be tweened beetween. See below for stage objects |
 | repeats | 0 | No | integer | Nr times the animation should repeat. 0 plays it once, 1 plays it twice etc |
-| port | -1 | No | integer | Port on the device to run this on. -1 runs on all ports |
+| port | -1 | No | integer | Bitwise combination of ports to run the program on. 0x1 is the first port, 0x2 second and so forth. Values of 0 or less will target ALL ports. |
 
 ### Stages
 The stage is an object containing tweening information for that stage of the program. It has the following properties:
