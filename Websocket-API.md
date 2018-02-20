@@ -55,7 +55,7 @@ let buffer = new ArrayBuffer(5);
 let view = new Uint8Array(buffer);
 </pre>
 
-To conserve data, the task sent to set the intensity of the device is an 8-bit uint arraybuffer where the first value is the index of the device you want to affect, and the rest of the ints are intensity values between 0 and 255, each representing a port. Higher intensity value will make vibrations stronger.
+To conserve data, the task sent to set the intensity of the device is an 8-bit uint arraybuffer where the first value is the index of the device you want to affect, and the rest of the ints are intensity values between 0 and 255, each representing a port. Higher intensity value will make vibrations stronger. Alternatively you can send the data as hex, ex: `00ff000000`
 
 <pre>
 view[0] = 0;
