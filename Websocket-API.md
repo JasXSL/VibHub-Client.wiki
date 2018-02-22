@@ -18,22 +18,32 @@ $(() => {
 This sets up a connection and an event listener for connection established. Let's set up a channel so we can push messages to the device. Replace the `// CODE GOES HERE` bit with:
 <pre>
 console.log("Socket connection established, setting up a channel");
-socket.emit('hookup', 'JasTestBullet', (response) => {
-    let devices = response;
-    if( !devices.length )
+
+socket.emit('app', "JasTestApp", (success) => {
+    if( !success )
         return;
-    let buffer = new ArrayBuffer(5);
-    let view = new Uint8Array(buffer);
-    view[0] = 0;
-    view[1] = 255;
-    view[2] = 200;
-    view[3] = 10;
-    view[4] = 0; 
-    socket.emit('p', buffer);
+    socket.emit('hookup', 'JasTestBullet', (response) => {
+        let devices = response;
+        if( !devices.length )
+            return;
+        let buffer = new ArrayBuffer(5);
+        let view = new Uint8Array(buffer);
+        view[0] = 0;
+        view[1] = 255;
+        view[2] = 200;
+        view[3] = 10;
+        view[4] = 0; 
+        socket.emit('p', buffer);
+    });
 });
 </pre>
 
 ### Explanation:
+
+`socket.emit('app', "JasTestApp", (success) => {`
+
+This sets our connected socket to an app with the name JasTestApp. The name is generally only needed for debugging and in custom events. You can skip that step and directly hookup if you don't want to customize your VibHub device behavior.
+
 `socket.emit('hookup', 'JasTestBullet', (response) => {})`
 
 * 'hookup' is a task meaning we'll want to set up a channel to start pushing data. The opposite is hookdown if you want to remove a device. This needs to be sent if you get disconnected and reconnect as well, since all channels are cleared on disconnect.
