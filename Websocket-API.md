@@ -26,14 +26,14 @@ socket.emit('app', "JasTestApp", (success) => {
         let devices = response;
         if( !devices.length )
             return;
-        let buffer = new ArrayBuffer(5);
-        let view = new Uint8Array(buffer);
-        view[0] = 0;
-        view[1] = 255;
-        view[2] = 200;
-        view[3] = 10;
-        view[4] = 0; 
-        socket.emit('p', buffer);
+        let hex = 
+            '00'+
+            'FF'+
+            'AA'+
+            '10'+
+            '00'
+        ;
+        socket.emit('p', hex);
     });
 });
 </pre>
@@ -61,26 +61,22 @@ The response contains an array of connected devices. So if you hook up device A 
 The second part makes sure that at least one device is connected. In our case, devices will be ['JasTestBullet']. Keep in mind here that JasTestBullet resides on index 0 of the array. This index is what we use to send the task that sets the power of the device:
 
 <pre>
-let buffer = new ArrayBuffer(5);
-let view = new Uint8Array(buffer);
+let hex = 
+    '00'+
+    'FF'+
+    'AA'+
+    '10'+
+    '00'
+;
 </pre>
 
-To conserve data, the task sent to set the intensity of the device is an 8-bit uint arraybuffer where the first value is the index of the device you want to affect, and the rest of the ints are intensity values between 0 and 255, each representing a port. Higher intensity value will make vibrations stronger. Alternatively you can send the data as hex, ex: `00ff000000`
+This sets up a hex value to send to the server in order:
 
-<pre>
-view[0] = 0;
-view[1] = 255;
-view[2] = 200;
-view[3] = 10;
-view[4] = 0;
-</pre>
-
-* The first value is the index of the device to send to (note how JasTestBullet was on index 0 of the devices array).
-* The second value sets the intensity of the vibrator on port 0 to max
-* The third value sets the intensity of the vibrator on port 1 to 200/255
-* The fourth value sets the intensity of the vibrator on port 2 to barely on
-* The fifth value turns off the 4th vibrator.
-
+* '00' = Target device index 0 ("JasTestBullet")
+* 'FF' = Set port 0 to max (255)
+* 'AA' = Set port 1 to AA (170)
+* '10' = Set port 2
+* '00' = Turn off port 3
 
 `socket.emit('p', buffer);`
 
