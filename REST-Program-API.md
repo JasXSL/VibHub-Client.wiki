@@ -9,7 +9,7 @@ Query params explained:
 |---|---|---|
 | id | string | The ID of the device you want to run the program on |
 | type | string | The task to send. Currently only supports "vib", which runs a tweening chain |
-| Data | json object | Depends on the type, see below. |
+| data | json object | Depends on the type, see below. |
 
 Don't forget to URL encode.
 
