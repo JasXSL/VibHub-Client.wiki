@@ -29,7 +29,7 @@ Please note that appName can easily be spoofed since it's public. If you need to
 | ps | string hex | Similar to p. First value is device index, the rest of the values are 8 bit pairs where the first value in the pair specifies the port, and the second value specifies the PWM. |
 | id | string deviceid | Sets your current socket connection as a device identified by deviceid. id is a unicode string which is limited to 128 bytes |
 | app | string id | Sets your current socket connection as an app identified by id. | 
-| hookup | string/array device(s) | Connects an app to one or more devices by device ID. |
-| hookdown | string/array device(s) | Disconnects an app from one or more devices by device ID |
+| hookup | string/array device(s) | Connects an app to one or more devices by device ID.  |
+| hookdown | string/array device(s) | Disconnects an app from one or more devices by device ID. Sending an empty array `[]` will unhook ALL devices. So be careful with this |
 | GET | object header | Runs a REST API call via websockets. Object should contain the same arguments that you put into a GET request to the REST endpoint. |
 
