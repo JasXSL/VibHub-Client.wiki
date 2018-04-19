@@ -39,6 +39,7 @@ The stage is an object containing tweening information for that stage of the pro
 A RandObject can be used in certain places of a vib call. It'll generate a random value. This value will be randomized at the start of each program loop, but not program stage loop.
 
 | Param | Default | Type | Explanation |
+|---|---|---|---|
 | min | 0 | integer | Min value to randomize |
 | max | varying | integer | Max value to randomize. The default value for this depends on the stage param you put it in. i=255, d=10000, r=9 |
 | offset | 0 | integer | Adds an offset to the randomly generated value. Useful in yoyo type steps where you always want an odd number of repeats (combine with multi of 2). |
