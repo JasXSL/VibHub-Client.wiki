@@ -1,7 +1,7 @@
 The REST API allows you to send a set of tween instructions to a device. This is a good option if you want to send fewer requests that execute a program of pulses, turning on and off etc. The tweening is based on TWEEN.js.
 
 To send a program to a device, simply send a GET request to:
-`http://vibhub.dangly.parts/?id=<device_id>&type=vib&data=<json_data_here>`
+`http://api.vibhub.io/?id=<device_id>&type=vib&data=<json_data_here>`
 
 Query params explained:
 
