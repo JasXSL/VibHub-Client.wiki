@@ -21,7 +21,7 @@ The "vib" task expects a JSON object or an array of objects with the following p
 | Param | Default | Required | Type | Explanation |
 |---|---|---|---|---|
 | stages | N/A | Yes | Array | An array of stage objects to be tweened beetween. See below for stage objects |
-| repeats | 0 | No | integer | Nr times the animation should repeat. 0 plays it once, 1 plays it twice etc |
+| repeats | 0 | No | integer | Nr times the animation should repeat. 0 plays it once, 1 plays it twice etc. Use -1 for infinity |
 | port | -1 | No | integer | Bitwise combination of ports to run the program on. 0x1 is the first port, 0x2 second and so forth. Values of 0 or less will target ALL ports. |
 
 ### Stages
