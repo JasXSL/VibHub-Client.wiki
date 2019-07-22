@@ -1,7 +1,9 @@
 The REST API allows you to send a set of tween instructions to a device. This is a good option if you want to send fewer requests that execute a program of pulses, turning on and off etc. The tweening is based on TWEEN.js.
 
 To send a program to a device, simply send a GET request to:
-`http://vibhub.io/api?id=<device_id>&type=vib&data=<json_data_here>`
+`https://vibhub.io/api?id=<device_id>&type=vib&data=<json_data_here>`
+
+(HTTP is also accepted if your sender can't do SSL)
 
 Query params explained:
 
@@ -9,7 +11,7 @@ Query params explained:
 |---|---|---|
 | id | string | The ID of the device you want to run the program on |
 | type | string | The task to send. Currently only supports "vib", which runs a tweening chain |
-| data | json object | Depends on the type, see below. |
+| data | varies | Depends on the type, see below. |
 
 Don't forget to URL encode.
 
@@ -22,7 +24,7 @@ The "vib" task expects a JSON object or an array of objects with the following p
 |---|---|---|---|---|
 | stages | N/A | Yes | Array | An array of stage objects to be tweened beetween. See below for stage objects |
 | repeats | 0 | No | integer | Nr times the animation should repeat. 0 plays it once, 1 plays it twice etc. Use -1 for infinity |
-| port | -1 | No | integer | Bitwise combination of ports to run the program on. 0x1 is the first port, 0x2 second and so forth. Values of 0 or less will target ALL ports. |
+| port | 0 | No | integer | Bitwise combination of ports to run the program on. 0x1 is the first port, 0x2 second and so forth. 0 or negative values will target ALL ports. |
 
 ### Stages
 The stage is an object containing tweening information for that stage of the program. It has the following properties:
@@ -55,5 +57,5 @@ This is useful in repeats with yoyo, as it always generates an odd number. In pr
 
 Run a program on device id "JasTestBullet". The program resets the vibration level to 0, then goes up to 50% and down again 3 times, then resets back to 0.
 
-`GET http://vibhub.io/api/?id=JasTestBullet&type=vib&data=[{"stages":[{"i":0,"d":0},{"i":50,"d":500,"r":5,"y":1},{"i":0,"d":0}]}]`
+`GET https://vibhub.io/api/?id=JasTestBullet&type=vib&data=[{"stages":[{"i":0,"d":0},{"i":50,"d":500,"r":5,"y":1},{"i":0,"d":0}]}]`
 
