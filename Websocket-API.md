@@ -1,4 +1,4 @@
-If you want to control the level directly from an app by sending many update requests every second, you can use the websocket API.
+If you want to control the level directly from an app by sending many update requests every second, you can use the websocket API. In this code we'll use the device id "JasTestBullet", replace that with your own.
 
 ## Install socket.io
 
@@ -8,7 +8,7 @@ Add the socket.io script to your website. You can use one from a CDN if you want
 After the page loads, connect to the socket (this example uses jQuery):
 <pre>
 $(() => {
-    let socket = io('http://vibhub.dangly.parts');
+    let socket = io('https://vibhub.io');
     socket.on('connect', () => {
         // CODE GOES HERE
     });
