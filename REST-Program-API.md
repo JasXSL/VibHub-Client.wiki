@@ -18,7 +18,7 @@ Don't forget to URL encode.
 # Type Data
 
 ## vib
-The "vib" task expects a JSON object or an array of objects with the following params:
+The "vib" task expects an array of objects with the following params:
 
 | Param | Default | Required | Type | Explanation |
 |---|---|---|---|---|
