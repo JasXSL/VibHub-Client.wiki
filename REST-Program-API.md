@@ -1,9 +1,9 @@
-The REST API allows you to send a set of tween instructions to a device. This is a good option if you want to send fewer requests that execute a program of pulses, turning on and off etc. The tweening is based on TWEEN.js.
+The REST API allows you to send a set of tween instructions to a device. This is a good option if you want to send fewer requests that execute a program of pulses, turning on and off etc, or your platform can't do websockets.
 
 To send a program to a device, simply send a GET request to:
 `https://vibhub.io/api?id=<device_id>&type=vib&data=<json_data_here>`
 
-(HTTP is also accepted if your sender can't do SSL)
+(HTTP is also accepted but should only be accepted if your app can't use SSL)
 
 Query params explained:
 
@@ -15,7 +15,7 @@ Query params explained:
 
 Don't forget to URL encode.
 
-# Type Data
+# Request
 
 ## vib
 The "vib" task expects an array of objects with the following params:
@@ -37,7 +37,7 @@ The stage is an object containing tweening information for that stage of the pro
 | r | 0 | integer/object | Repeats. 0 = play this stage once, 1 = play this stage twice and so forth. Or a RandObject (see below) |
 | y | false | boolean/truthy/falsy value | Go back and forth. Requires repeats to work. Repeats of 1 goes back and forth once, repeats of 3 goes back and forth twice etc. An even number such as 2 will go forth, back, forth, and then start at forth on the next stage. |
 
-## RandObject
+### RandObject
 A RandObject can be used in certain places of a vib call. It'll generate a random value. This value will be randomized at the start of each program loop, but not program stage loop.
 
 | Param | Default | Type | Explanation |
@@ -52,10 +52,27 @@ Example:<br />
 
 This is useful in repeats with yoyo, as it always generates an odd number. In practice, the above line means "generate 1-4 pulses."
 
-
-## Examples
+### Examples
 
 Run a program on device id "JasTestBullet". The program resets the vibration level to 0, then goes up to 50% and down again 3 times, then resets back to 0.
 
+**Request:**
+
 `GET https://vibhub.io/api/?id=JasTestBullet&type=vib&data=[{"stages":[{"i":0,"d":0},{"i":50,"d":500,"r":5,"y":1},{"i":0,"d":0}]}]`
+
+**Response:**
+
+`{"message":"OK","success":true}`
+
+
+# Response
+The server will respond with a response type of 200 on success. And a JSON document containing:
+
+<pre>
+{
+    "message":(string)info, 
+    "success":(bool)request_success
+}
+</pre>
+
 
