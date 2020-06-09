@@ -8,7 +8,7 @@ Here is a full list of websocket input tasks.
 | dev_offline | array deviceData | A device connected to this app has gone offline. deviceData is [string deviceID, string connectionID] |
 | aCustom | array customData | Custom data has been received from a device. customData is [string deviceID, (var)custom_data] |
 
-## Device
+## Server to Device
 
 |Task|Data Type|Description|
 |---|---|---|
@@ -21,7 +21,7 @@ Here is a full list of websocket input tasks.
 
 Please note that appName can easily be spoofed since it's public. If you need to verify the identity of an app you should create your own logic by sending a handshake via aCustom and dCustom.
 
-## Server
+## App to Server
 
 |Task|Data Type|Description|
 |---|---|---|
